@@ -20,7 +20,7 @@ This project uses Rust 2024 with default `rustfmt` conventions: 4-space indentat
 Add unit tests near the implementation for parsing, header validation, and crypto edge cases. Put user-facing command behavior in `tests/cli.rs`. Prefer descriptive test names such as `decrypt_rejects_invalid_format_file`. Every change should cover both a success path and at least one failure path. Run `cargo test` before submitting changes.
 
 ## Commit & Pull Request Guidelines
-This repository does not have an established commit history yet, so use short imperative commits that describe behavior clearly, for example `feat: validate duplicate env keys` or `fix: reject empty passwords`. PRs should include a concise summary, test evidence (`cargo test`, `cargo clippy`), and note any changes to the encrypted file format or CLI UX.
+Use short imperative conventional commits that describe behavior clearly, for example `feat: validate duplicate env keys` or `fix: reject empty passwords`. Keep each commit scoped to one logical change so test evidence and review remain easy to follow. PRs should include a concise summary, test evidence (`cargo test`, `cargo clippy`), and note any changes to the encrypted file format or CLI UX.
 
 ## Security & Configuration Tips
 Do not commit real secrets, decrypted `.env` outputs, or reusable passwords. Keep examples sanitized and prefer the existing demo files for manual checks. Avoid printing plaintext key values in logs or error messages.

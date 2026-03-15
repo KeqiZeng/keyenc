@@ -32,7 +32,7 @@ The raw input file supports:
 - blank lines
 - comment lines starting with `#`
 
-Only the value is encrypted. Keys stay visible in the encrypted output.
+The entire normalized file is encrypted. Keys, values, comments, and blank lines are all hidden in the encrypted output.
 
 ## Usage
 
@@ -51,15 +51,22 @@ keyenc encrypt --input api_keys.env --output api_keys.enc
 keyenc decrypt --input api_keys.enc --output api_keys.dec.env
 ```
 
-The CLI prompts for the password interactively. `encrypt` asks for confirmation. `decrypt` succeeds only with the same password used during encryption.
+The CLI prompts for the password interactively. `encrypt` asks for confirmation and requires a password of at least 10 characters. `decrypt` succeeds only with the same password used during encryption.
 
 ## Output format
 
-Encrypted files contain a small plaintext header with version and KDF metadata, followed by lines like:
+Encrypted files contain a small plaintext header with KDF metadata plus a single authenticated payload line:
 
 ```text
-KEY_1=<base64 nonce+ciphertext>
-KEY_2=<base64 nonce+ciphertext>
+#!keyencryptor
+#!kdf=argon2id
+#!argon2_m_cost=65536
+#!argon2_t_cost=3
+#!argon2_p_cost=1
+#!salt=<base64>
+#!nonce=<base64>
+
+<base64 ciphertext>
 ```
 
-Decrypted output is plain `KEY=value` text intended for env-file and shell workflows.
+The decrypted output is normalized plain `KEY=value` text intended for env-file and shell workflows. New output files are written with owner-only permissions on Unix.
